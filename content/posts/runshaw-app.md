@@ -11,6 +11,7 @@ buttons:
     imgUrl: "https://apps.apple.com/favicon.ico"
   - href: "https://play.google.com/store/apps/details?id=com.daniel.runshaw"
     text: "Play Store"
+    imgUrl: "/img/googleplay.svg"
   - href: "https://myrunshaw.danieldb.uk"
     text: "Landing Page"
 ---
