@@ -1,0 +1,46 @@
+{{ $items := sort .Site.Data.experience.items "date_published" "desc" }}
+<div class="l">
+    <ol class="experience-timeline">
+        {{ range $items }}
+        <li>
+            <details>
+                <summary>
+                    <span class="milestone-media">
+                        <img src="{{ .image | safeURL }}" alt="" loading="lazy">
+                    </span>
+                    <span class="milestone-copy">
+                        <time datetime="{{ .date_published }}">{{ time.Format "Jan 2006" .date_published }}</time>
+                        <strong>{{ .title }}</strong>
+                        <span class="milestone-preview">{{ .preview | default (.summary | truncate 85) }}</span>
+                    </span>
+                    <i aria-hidden="true">expand_more</i>
+                </summary>
+                <div class="milestone-body">
+                    <p>{{ .summary }}</p>
+                    <a href="{{ .button_url }}" target="_blank" rel="noopener">
+                        {{ .button_text | default "Visit website" }} <i class="small" aria-hidden="true">open_in_new</i>
+                    </a>
+                </div>
+            </details>
+        </li>
+        {{ end }}
+    </ol>
+</div>
+
+<div class="s m">
+    {{ range $items }}
+    <article class="no-padding">
+        <img class="responsive" src="{{ .image | safeURL }}" alt="" loading="lazy">
+        <div class="padding">
+            <div class="grey-text">{{ time.Format "January 2006" .date_published }}</div>
+            <h5 class="bold no-margin">{{ .title }}</h5>
+            <p>{{ .summary }}</p>
+            <nav>
+                <a class="experience-link" href="{{ .button_url }}" target="_blank" rel="noopener">
+                    <i aria-hidden="true">open_in_new</i><span>{{ .button_text | default "Visit website" }}</span>
+                </a>
+            </nav>
+        </div>
+    </article>
+    {{ end }}
+</div>

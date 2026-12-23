@@ -201,20 +201,6 @@ main a {
     letter-spacing: 0.02em;
 }
 
-.small-summary {
-    font-family: Rubik, sans-serif;
-    color: #d8d8d8;
-    font-weight: 400;
-    line-height: 1.4;
-}
-
-.small-title {
-    font-family: Rubik, sans-serif;
-    color: #ffffff;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
 .project-heading {
     display: flex;
     flex-direction: column;
@@ -301,15 +287,8 @@ main a {
     color: #f5f5f5;
 }
 
-.experience h5,
-.experience h6,
-.experience p,
-.experience .small-title,
-.experience .small-summary {
-    color: inherit;
-}
-
 .experience h5 {
+    color: inherit;
     font-family: Rubik, sans-serif;
     font-weight: 700;
     margin-bottom: 0px;
@@ -364,4 +343,252 @@ h5.project-title {
     margin-top: 0px !important;
     font-size: 1.75rem;
     line-height: 1.2;
+}
+
+.experience img[src^="data:image/svg"] {
+    background: white;
+}
+
+.experience article>img {
+    object-fit: contain;
+}
+
+.experience article .experience-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: .5rem 1rem;
+    color: #f4f2f5;
+    border: 1px solid #66636b;
+    border-radius: .75rem;
+    font-weight: 500;
+}
+
+.experience article .experience-link:is(:hover, :focus-visible, :active) {
+    background: #37343b;
+    border-color: #aaa6af;
+}
+
+.experience-timeline {
+    --card-bg: #252327;
+    --gutter: 2rem;
+    display: flex;
+    flex-direction: column;
+    --step: max(5.5rem, 6.5vw);
+    overflow-anchor: none;
+    align-items: start;
+    background: linear-gradient(#504449, #504449) center / 2px 100% no-repeat;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: Rubik, sans-serif;
+}
+
+@media (max-width: 1150px) {
+    .experience-timeline {
+        --step: 6.25rem;
+    }
+}
+
+.experience-timeline li {
+    --dot: .85rem;
+    width: calc(50% - var(--gutter));
+    position: relative;
+    /* Stagger by half a card. Only the selected row grows on expansion. */
+    margin-bottom: calc(1rem - var(--step));
+}
+
+.experience-timeline li:last-child {
+    margin-bottom: 0;
+}
+
+.experience-timeline li:nth-child(even) {
+    align-self: flex-end;
+}
+
+.experience-timeline li::after {
+    content: "";
+    position: absolute;
+    top: 2rem;
+    left: 100%;
+    width: var(--gutter);
+    height: .5rem;
+    transform: translateY(-50%);
+    background: var(--card-bg);
+    pointer-events: none;
+}
+
+.experience-timeline li:nth-child(even)::after {
+    left: auto;
+    right: 100%;
+}
+
+.experience-timeline li::before {
+    content: "";
+    position: absolute;
+    top: 2rem;
+    left: calc(100% + var(--gutter));
+    z-index: 1;
+    width: var(--dot);
+    height: var(--dot);
+    transform: translate(-50%, -50%);
+    background: #ff2d2d;
+    box-shadow: 0 0 0 5px #141316;
+    border-radius: 50%;
+}
+
+.experience-timeline li:nth-child(even)::before {
+    left: calc(-1 * var(--gutter));
+}
+
+.experience-timeline details {
+    margin: 0;
+    border-radius: 1rem;
+    background: var(--card-bg);
+    overflow: hidden;
+}
+
+.experience-timeline details::details-content {
+    transition: none;
+}
+
+.experience-timeline summary {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    list-style: none;
+}
+
+.experience-timeline summary:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -3px;
+}
+
+.milestone-media img {
+    display: block;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    width: 100%;
+    height: auto;
+}
+
+.experience-timeline details:not([open]) summary {
+    min-height: calc(2 * var(--step) - 1rem);
+}
+
+.experience-timeline details:not([open]) .milestone-copy {
+    padding-block: .7rem;
+    gap: .3rem;
+}
+
+/* Reserve the same space for each preview, but round the picture itself. */
+.experience-timeline details:not([open]) .milestone-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin: .75rem 0 .75rem .75rem;
+    width: calc(100% - .75rem);
+}
+
+.experience-timeline details:not([open]) .milestone-media img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: .65rem;
+}
+
+.experience-timeline details:not([open]) .milestone-media img[src^="data:image/svg"] {
+    height: 100%;
+}
+
+.milestone-copy {
+    display: grid;
+    gap: .4rem;
+    padding: 1.15rem;
+}
+
+.milestone-copy time {
+    color: #bbb6bd;
+    font: 500 .85rem Rubik, sans-serif;
+}
+
+.milestone-copy strong {
+    font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+    line-height: 1.18;
+}
+
+.milestone-preview,
+.milestone-body p {
+    color: #d5d1d6;
+    font-size: .95rem;
+    line-height: 1.4;
+}
+
+.experience-timeline summary i {
+    position: absolute;
+    z-index: 2;
+    right: .85rem;
+    top: .9rem;
+    color: #bbb6bd;
+}
+
+.experience-timeline summary:hover i {
+    color: var(--primary);
+}
+
+.experience-timeline details[open] summary {
+    grid-template-columns: 1fr;
+}
+
+.experience-timeline details[open] summary i {
+    transform: rotate(180deg);
+    background: #141316;
+    border-radius: 50%;
+}
+
+.experience-timeline details[open] .milestone-preview {
+    display: none;
+}
+
+.milestone-body {
+    color: #eee;
+    padding: 0 1.15rem 1.15rem;
+}
+
+.milestone-body a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .75rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: .2rem;
+}
+
+@media (max-width: 380px) {
+    .contact .row {
+        flex-wrap: wrap;
+    }
+
+    .contact a.link {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+    footer nav.s {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .6rem;
+    }
+
+    footer nav.s a.link {
+        margin: 0 !important;
+    }
 }
